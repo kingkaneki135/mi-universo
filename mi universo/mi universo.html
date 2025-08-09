@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Universo Romántico</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      transition: background 2s;
+      color: white;
+    }
+
+    #sol {
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #FFD700, #FFA500);
+      border-radius: 50%;
+      box-shadow: 0 0 60px 20px #FFD700;
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      transition: transform 2s ease, opacity 2s ease;
+    }
+
+    #universo {
+      width: 100vw;
+      height: 100vh;
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 2s ease;
+      pointer-events: none;
+    }
+
+    .mostrar-universo #universo {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .centro-sol {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #FFD700, #FFA500);
+      border-radius: 50%;
+      box-shadow: 0 0 30px 10px #FFD700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      font-size: 24px;
+      color: #fff;
+      font-weight: bold;
+      text-shadow: 0 0 5px #000;
+    }
+
+    .orbita {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: girar linear infinite;
+      pointer-events: none;
+    }
+
+    .orbita .planeta {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+    }
+
+    @keyframes girar {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .orbita.mercurio { width: 80px; height: 80px; animation-duration: 5s; }
+    .orbita.venus    { width: 110px; height: 110px; animation-duration: 8s; }
+    .orbita.tierra   { width: 140px; height: 140px; animation-duration: 12s; }
+    .orbita.marte    { width: 170px; height: 170px; animation-duration: 16s; }
+    .orbita.jupiter  { width: 210px; height: 210px; animation-duration: 20s; }
+    .orbita.saturno  { width: 250px; height: 250px; animation-duration: 24s; }
+    .orbita.urano    { width: 290px; height: 290px; animation-duration: 28s; }
+    .orbita.neptuno  { width: 330px; height: 330px; animation-duration: 32s; }
+
+    .mercurio .planeta { width: 6px; height: 6px; background: gray; }
+    .venus .planeta    { width: 9px; height: 9px; background: #deb887; }
+    .tierra .planeta   { width: 10px; height: 10px; background: #1e90ff; }
+    .marte .planeta    { width: 8px; height: 8px; background: #b22222; }
+    .jupiter .planeta  { width: 16px; height: 16px; background: #d2b48c; }
+    .saturno .planeta  { width: 14px; height: 14px; background: #f4a460; }
+    .urano .planeta    { width: 12px; height: 12px; background: #87cefa; }
+    .neptuno .planeta  { width: 12px; height: 12px; background: #4169e1; }
+
+    .estrella {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: parpadeo 2s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes parpadeo {
+      0% { opacity: 0.1; }
+      100% { opacity: 1; }
+    }
+
+    /* ✨ Mensaje animado */
+    #mensaje {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      z-index: 20;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .letra {
+      opacity: 0;
+      display: inline-block;
+      transform: translateY(-50px);
+      animation: caer 0.5s forwards;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes caer {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mensaje central posicionado debajo del universo */
+    #mensaje-central {
+      position: absolute;
+      top: calc(50% + 180px);
+      left: 50%;
+      transform: translate(-50%, 0);
+      max-width: 600px;
+      padding: 20px 30px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      font-size: 18px;
+      line-height: 1.4;
+      text-align: center;
+      z-index: 30;
+      color: white;
+      user-select: none;
+      pointer-events: none;
+      display: none; /* Sigue oculto hasta mostrarlo con JS */
+    }
+  </style>
+</head>
+<body>
+  <!-- ☀️ Sol inicial -->
+  <div id="sol" onclick="mostrarUniverso()"></div>
+
+  <!-- 🌌 Universo con planetas -->
+  <div id="universo">
+    <div class="centro-sol">T</div>
+    <div class="orbita mercurio"><div class="planeta"></div></div>
+    <div class="orbita venus"><div class="planeta"></div></div>
+    <div class="orbita tierra"><div class="planeta"></div></div>
+    <div class="orbita marte"><div class="planeta"></div></div>
+    <div class="orbita jupiter"><div class="planeta"></div></div>
+    <div class="orbita saturno"><div class="planeta"></div></div>
+    <div class="orbita urano"><div class="planeta"></div></div>
+    <div class="orbita neptuno"><div class="planeta"></div></div>
+  </div>
+
+  <!-- 🎶 Música de fondo -->
+  <audio id="musica" src="universo paralelo.mp3" loop></audio>
+
+  <!-- 💬 Mensaje que cae -->
+  <div id="mensaje"></div>
+
+  <!-- 📝 Mensaje central grande -->
+  <div id="mensaje-central">
+    Mi vida hermosa desde que te conocí no solo mis pensamientos sino mi vida entera empezó a girar entorno a vos, y no quiero que eso deje de pasar nunca quiero que toda mi vida siga girando alrededor tuyo. Te amo amore mio.
+  </div>
+
+  <script>
+    function mostrarUniverso() {
+      const sol = document.getElementById("sol");
+      const body = document.body;
+
+      sol.style.transform = "scale(5)";
+      sol.style.opacity = "0";
+
+      body.classList.add("mostrar-universo");
+
+      // ▶️ Reproducir música
+      const musica = document.getElementById("musica");
+      if (musica) {
+        musica.play().catch((e) => {
+          console.log("Error al reproducir música:", e);
+        });
+      }
+
+      // 🌟 Crear estrellas si no existen
+      if (!document.querySelector(".estrella")) {
+        for (let i = 0; i < 100; i++) {
+          const estrella = document.createElement("div");
+          estrella.classList.add("estrella");
+          estrella.style.width = estrella.style.height = (Math.random() * 2 + 1) + "px";
+          estrella.style.top = Math.random() * 100 + "%";
+          estrella.style.left = Math.random() * 100 + "%";
+          estrella.style.animationDelay = Math.random() * 2 + "s";
+          document.body.appendChild(estrella);
+        }
+      }
+
+
+      // Mostrar mensaje central
+      const mensajeCentral = document.getElementById("mensaje-central");
+      mensajeCentral.style.display = "block";
+    }
+  </script>
+</body>
+</html>
